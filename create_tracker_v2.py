@@ -132,11 +132,6 @@ def get_rag_style(status):
     else:
         return red_fill, red_font, "RED"
 
-def calculate_score(rag_row):
-    score_map = {"G": 100, "A": 70, "R": 40}
-    total = sum(score_map[r] for r in rag_row)
-    return f"{total // len(rag_row)}%"
-
 for row_idx, (proj, rag_row) in enumerate(zip(project_names, rag_data), 6):
     # Row number
     cell = ws2.cell(row=row_idx, column=1, value=row_idx - 5)
@@ -149,7 +144,7 @@ for row_idx, (proj, rag_row) in enumerate(zip(project_names, rag_data), 6):
     cell.font = Font(bold=True)
     cell.alignment = Alignment(vertical='center')
     
-    # RAG statuses
+    # RAG statuses (Columns C to I = columns 3 to 9)
     for col_idx, status in enumerate(rag_row, 3):
         fill, font, label = get_rag_style(status)
         cell = ws2.cell(row=row_idx, column=col_idx, value=label)
@@ -158,24 +153,21 @@ for row_idx, (proj, rag_row) in enumerate(zip(project_names, rag_data), 6):
         cell.border = thin_border
         cell.alignment = Alignment(horizontal='center', vertical='center')
     
-    # Overall Score
-    score = calculate_score(rag_row)
-    cell = ws2.cell(row=row_idx, column=10, value=score)
+    # Overall Score — FORMULA that auto-calculates based on RAG values
+    # Logic: GREEN=100, AMBER=70, RED=40, then average across 7 categories
+    # Formula uses COUNTIF to count each RAG status in the row (C to I)
+    row = row_idx
+    formula = (
+        f'=ROUND('
+        f'(COUNTIF(C{row}:I{row},"GREEN")*100'
+        f'+COUNTIF(C{row}:I{row},"AMBER")*70'
+        f'+COUNTIF(C{row}:I{row},"RED")*40)'
+        f'/7,0)&"%"'
+    )
+    cell = ws2.cell(row=row_idx, column=10, value=formula)
     cell.border = thin_border
     cell.font = Font(bold=True, size=12)
     cell.alignment = Alignment(horizontal='center', vertical='center')
-    
-    # Color the score cell
-    score_val = int(score.replace('%', ''))
-    if score_val >= 90:
-        cell.fill = green_fill
-        cell.font = Font(bold=True, size=12, color="006100")
-    elif score_val >= 75:
-        cell.fill = amber_fill
-        cell.font = Font(bold=True, size=12, color="9C5700")
-    else:
-        cell.fill = red_fill
-        cell.font = Font(bold=True, size=12, color="9C0006")
 
 # Column widths for scorecard
 sc_widths = [4, 14, 12, 12, 12, 12, 12, 12, 12, 12]
