@@ -44,7 +44,7 @@ ws1['A3'].font = subtitle_font
 
 headers = ["#", "Project ID", "Project Name", "Client Lead", "Team Members",
            "Resource Status", "Current Risk / Issue", "Action Taken",
-           "Timesheet Status", "Leave / Backup Status", "Overall Health", "Notes"]
+           "Timesheet Status", "Leave / Backup Status", "Overall Health", "Reporting ☑️", "Notes"]
 
 for col, header in enumerate(headers, 1):
     cell = ws1.cell(row=5, column=col, value=header)
@@ -54,16 +54,16 @@ for col, header in enumerate(headers, 1):
     cell.border = thin_border
 
 projects = [
-    [1, "PRJ-01", "IPM", "Snehith", "Shahrukh", "Active", "", "", "Pending", "No leave pending", "On Track", ""],
-    [2, "PRJ-02", "Procurement", "Snehith", "Sujit, Milan, Mehul, Sufyan, Yogesh, Vaishnavi", "Active", "", "", "Pending", "No leave pending", "On Track", ""],
-    [3, "PRJ-03", "CIRR/SPOF", "Himanshu", "Sanket R, Dhiraj", "Active", "", "", "Pending", "No leave pending", "On Track", ""],
-    [4, "PRJ-04", "Bryntum", "Bilal", "Shivam G", "Active", "", "", "Pending", "No leave pending", "On Track", ""],
-    [5, "PRJ-05", "EOS", "Bilal", "Amol J, Pratik A", "Active", "", "", "Pending", "No leave pending", "On Track", ""],
-    [6, "PRJ-06", "One Supply", "Manish", "Asmita, Rishabh, Akshay, Dipali, Kalash", "Active", "", "", "Pending", "No leave pending", "On Track", ""],
-    [7, "PRJ-07", "SPS", "Jason", "Yatharth S, Pooja J, Puneet B, Adarsh Singh", "Active", "", "", "Pending", "No leave pending", "On Track", ""],
-    [8, "PRJ-08", "Water", "Jai Kishan", "Sahil Kolpe", "Active", "", "", "Pending", "No leave pending", "On Track", ""],
-    [9, "PRJ-09", "Metrofiber", "Dhira", "Yagendra D, Sanjay K, Deepa B, Satyam P, Aniket P, Yash Mittal", "Active", "", "", "Pending", "No leave pending", "On Track", ""],
-    [10, "PRJ-10", "Power", "Jai Kishan", "Sahil Shah", "Active", "", "", "Pending", "No leave pending", "On Track", ""],
+    [1, "PRJ-01", "IPM", "Snehith", "Shahrukh", "Active", "", "", "Pending", "No leave pending", "On Track", "☐", ""],
+    [2, "PRJ-02", "Procurement", "Snehith", "Sujit, Milan, Mehul, Sufyan, Yogesh, Vaishnavi", "Active", "", "", "Pending", "No leave pending", "On Track", "☐", ""],
+    [3, "PRJ-03", "CIRR/SPOF", "Himanshu", "Sanket R, Dhiraj", "Active", "", "", "Pending", "No leave pending", "On Track", "☐", ""],
+    [4, "PRJ-04", "Bryntum", "Bilal", "Shivam G", "Active", "", "", "Pending", "No leave pending", "On Track", "☐", ""],
+    [5, "PRJ-05", "EOS", "Bilal", "Amol J, Pratik A", "Active", "", "", "Pending", "No leave pending", "On Track", "☐", ""],
+    [6, "PRJ-06", "One Supply", "Manish", "Asmita, Rishabh, Akshay, Dipali, Kalash", "Active", "", "", "Pending", "No leave pending", "On Track", "☐", ""],
+    [7, "PRJ-07", "SPS", "Jason", "Yatharth S, Pooja J, Puneet B, Adarsh Singh", "Active", "", "", "Pending", "No leave pending", "On Track", "☐", ""],
+    [8, "PRJ-08", "Water", "Jai Kishan", "Sahil Kolpe", "Active", "", "", "Pending", "No leave pending", "On Track", "☐", ""],
+    [9, "PRJ-09", "Metrofiber", "Dhira", "Yagendra D, Sanjay K, Deepa B, Satyam P, Aniket P, Yash Mittal", "Active", "", "", "Pending", "No leave pending", "On Track", "☐", ""],
+    [10, "PRJ-10", "Power", "Jai Kishan", "Sahil Shah", "Active", "", "", "Pending", "No leave pending", "On Track", "☐", ""],
 ]
 
 for row_idx, project in enumerate(projects, 6):
@@ -72,7 +72,7 @@ for row_idx, project in enumerate(projects, 6):
         cell.border = thin_border
         cell.alignment = Alignment(wrap_text=True, vertical='center')
 
-col_widths = [4, 10, 14, 12, 45, 12, 25, 25, 14, 18, 12, 20]
+col_widths = [4, 10, 14, 12, 45, 12, 25, 25, 14, 18, 12, 12, 20]
 for i, width in enumerate(col_widths, 1):
     ws1.column_dimensions[get_column_letter(i)].width = width
 
@@ -382,8 +382,128 @@ for i, width in enumerate(off_widths, 1):
 
 
 # ============================================================
+# SHEET 7: Reporting Tracker
+# ============================================================
+ws7 = wb.create_sheet("Reporting Tracker")
+
+ws7['A1'] = "Reporting Tracker — Weekly / Biweekly / Monthly"
+ws7['A1'].font = title_font
+ws7['A2'] = "Track report submission status for Internal Stakeholders & External Client Leads."
+ws7['A2'].font = subtitle_font
+
+# Report Period Info
+period_fill = PatternFill(start_color="D9E2F3", end_color="D9E2F3", fill_type="solid")
+ws7['A4'] = "Current Reporting Period:"
+ws7['A4'].font = Font(bold=True, size=11)
+ws7['B4'] = "Week of 26-May-2026"
+ws7['B4'].font = Font(bold=True, size=11, color="2F5496")
+ws7['B4'].fill = period_fill
+ws7['D4'] = "Biweekly:"
+ws7['D4'].font = Font(bold=True, size=11)
+ws7['E4'] = "12-May to 26-May-2026"
+ws7['E4'].font = Font(bold=True, size=11, color="2F5496")
+ws7['E4'].fill = period_fill
+ws7['G4'] = "Monthly:"
+ws7['G4'].font = Font(bold=True, size=11)
+ws7['H4'] = "May 2026"
+ws7['H4'].font = Font(bold=True, size=11, color="2F5496")
+ws7['H4'].fill = period_fill
+
+# Headers - grouped by frequency and audience
+report_headers = [
+    "#", "Project", 
+    "Weekly\nInternal", "Weekly\nClient",
+    "Biweekly\nInternal", "Biweekly\nClient",
+    "Monthly\nInternal", "Monthly\nClient",
+    "Last\nSubmitted", "Submitted By", "Remarks"
+]
+
+# Color coding for header groups
+weekly_fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
+biweekly_fill = PatternFill(start_color="ED7D31", end_color="ED7D31", fill_type="solid")
+monthly_fill = PatternFill(start_color="70AD47", end_color="70AD47", fill_type="solid")
+info_fill = PatternFill(start_color="5B9BD5", end_color="5B9BD5", fill_type="solid")
+
+header_fills = [
+    header_fill, header_fill,  # #, Project
+    weekly_fill, weekly_fill,  # Weekly Internal, Weekly Client
+    biweekly_fill, biweekly_fill,  # Biweekly Internal, Biweekly Client
+    monthly_fill, monthly_fill,  # Monthly Internal, Monthly Client
+    info_fill, info_fill, info_fill  # Last Submitted, Submitted By, Remarks
+]
+
+for col, (header, fill) in enumerate(zip(report_headers, header_fills), 1):
+    cell = ws7.cell(row=6, column=col, value=header)
+    cell.font = header_font
+    cell.fill = fill
+    cell.alignment = Alignment(horizontal='center', wrap_text=True, vertical='center')
+    cell.border = thin_border
+
+ws7.row_dimensions[6].height = 32
+
+# Data for all projects
+report_data = [
+    [1, "IPM", "Done", "Done", "N/A", "N/A", "Pending", "Pending", "", "", ""],
+    [2, "Procurement", "Done", "Done", "N/A", "Done", "Pending", "Pending", "", "", ""],
+    [3, "CIRR/SPOF", "Done", "Done", "N/A", "N/A", "Pending", "Pending", "", "", ""],
+    [4, "Bryntum", "Done", "Done", "N/A", "N/A", "Pending", "Pending", "", "", ""],
+    [5, "EOS", "Done", "Done", "N/A", "N/A", "Pending", "Pending", "", "", ""],
+    [6, "One Supply", "Done", "Done", "Done", "Done", "Pending", "Pending", "", "", ""],
+    [7, "SPS", "Done", "Done", "N/A", "N/A", "Pending", "Pending", "", "", ""],
+    [8, "Water", "Done", "Done", "N/A", "N/A", "Pending", "Pending", "", "", ""],
+    [9, "Metrofiber", "Done", "Done", "Done", "Done", "Pending", "Pending", "", "", ""],
+    [10, "Power", "Done", "Done", "N/A", "N/A", "Pending", "Pending", "", "", ""],
+]
+
+# Status styling function
+def style_report_status(cell, value):
+    if value == "Done":
+        cell.fill = green_fill
+        cell.font = green_font
+    elif value == "Pending":
+        cell.fill = amber_fill
+        cell.font = amber_font
+    elif value == "Late":
+        cell.fill = red_fill
+        cell.font = red_font
+    elif value == "N/A":
+        cell.fill = PatternFill(start_color="F2F2F2", end_color="F2F2F2", fill_type="solid")
+        cell.font = Font(italic=True, color="999999")
+
+for row_idx, row_data in enumerate(report_data, 7):
+    for col_idx, value in enumerate(row_data, 1):
+        cell = ws7.cell(row=row_idx, column=col_idx, value=value)
+        cell.border = thin_border
+        cell.alignment = Alignment(horizontal='center', wrap_text=True, vertical='center')
+        # Apply status styling to report columns (3 to 8)
+        if 3 <= col_idx <= 8 and value:
+            style_report_status(cell, value)
+
+# Legend at bottom
+legend_row = 19
+ws7.cell(row=legend_row, column=1, value="Legend:").font = Font(bold=True, size=10)
+
+ws7.cell(row=legend_row, column=2, value="Done").fill = green_fill
+ws7.cell(row=legend_row, column=2).font = green_font
+ws7.cell(row=legend_row, column=3, value="Pending").fill = amber_fill
+ws7.cell(row=legend_row, column=3).font = amber_font
+ws7.cell(row=legend_row, column=4, value="Late").fill = red_fill
+ws7.cell(row=legend_row, column=4).font = red_font
+ws7.cell(row=legend_row, column=5, value="N/A").fill = PatternFill(start_color="F2F2F2", end_color="F2F2F2", fill_type="solid")
+ws7.cell(row=legend_row, column=5).font = Font(italic=True, color="999999")
+
+ws7.cell(row=legend_row + 1, column=1, value="Instructions:").font = Font(bold=True, size=10)
+ws7.cell(row=legend_row + 1, column=2, value="Update status to Done/Pending/Late after each reporting cycle. Change 'Current Reporting Period' dates at the top each cycle.").font = subtitle_font
+
+# Column widths
+rpt_widths = [4, 14, 12, 12, 12, 12, 12, 12, 13, 12, 25]
+for i, width in enumerate(rpt_widths, 1):
+    ws7.column_dimensions[get_column_letter(i)].width = width
+
+
+# ============================================================
 # Save
 # ============================================================
 wb.save("/projects/sandbox/TP/mindZvue_Project_Tracker_V2.xlsx")
 print("✅ Enhanced Excel V2 created successfully!")
-print("Sheets: Project Tracker | RnR Executive View | Onboarding Log | Leave Tracker | Risk Log | Offboarding Log")
+print("Sheets: Project Tracker | RnR Executive View | Onboarding Log | Leave Tracker | Risk Log | Offboarding Log | Reporting Tracker")
